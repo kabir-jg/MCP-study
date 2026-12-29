@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AiApi/AiApi.csproj" />
+  <Project Path="BusinessApi/BusinessApi.csproj" />
+  <Project Path="McpClient/McpClient.csproj" />
+  <Project Path="McpServer/McpServer.csproj" />
+</Solution>
