@@ -63,6 +63,8 @@ public class GeminiService
        return response;
     }
 
+    // <DEPRECATED> This method is now handled by AgentFrameworkService.RunAgentAsync
+    // Build it to check how Agent loop works without the AgentFrameworkService
     public async Task<string> RunAgentAsync(string prompt, List<McpToolDefinition> tools)
     {
         // 1. Convert MCP definitions to Gemini function declarations

@@ -11,11 +11,17 @@ public class AiController : ControllerBase
 {
     private readonly McpClientService _mcpClientService;
     private readonly GeminiService _geminiService;
+    private readonly AgentFrameworkService _agentFrameworkService;
 
-    public AiController(McpClientService mcpClientService, GeminiService geminiService)
+    public AiController(
+        McpClientService mcpClientService,
+        GeminiService geminiService,
+        AgentFrameworkService agentFrameworkService
+        )
     {
         _mcpClientService = mcpClientService;
         _geminiService = geminiService;
+        _agentFrameworkService = agentFrameworkService;
     }
     // Endpoint to get the list of available tools
     [HttpGet("tools")]
@@ -96,10 +102,9 @@ public class AiController : ControllerBase
     [HttpPost("agent")]
     public async Task<IActionResult> RunAgent([FromBody] ChatRequest request)
     {
-        var tools = await _mcpClientService.GetToolDefinitionsAsync();
+        // var tools = await _mcpClientService.GetToolDefinitionsAsync();
         
-        // Let Gemini manage the tool-calling workflow
-        var result = await _geminiService.RunAgentAsync(request.Prompt, tools);
+        var result = await _agentFrameworkService.RunAsync(request.Prompt);
         return Ok(new
         {
             response = result
